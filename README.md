@@ -1,2 +1,222 @@
-# Ai-Powered-Regulatory-Compliance-Checker-For-Contracts
-Ai-Powered-Regulatory-Compliance-Checker
+# 📜 AI-Powered Regulatory Compliance Checker for Contracts 🚀
+
+An end-to-end **Generative AI–driven system** that automatically reviews contracts, detects regulatory compliance risks (GDPR, HIPAA), identifies missing clauses, generates legally safe amendments, and provides real-time alerts and audit logs.
+
+---
+
+## 🚀 Project Overview
+
+Manual contract compliance review is time-consuming, error-prone, and difficult to scale.
+This project solves that problem by using **Large Language Models (LLMs)** to:
+
+* Extract legal clauses from contracts
+* Analyze regulatory and legal risks
+* Detect missing or weak compliance clauses
+* Automatically suggest safe amendments
+* Track live regulatory updates
+* Notify stakeholders via Email, Slack, and Google Sheets
+* Generate updated contracts and compliance reports
+
+The system is designed to be **modular, reliable, explainable, and production-ready**.
+
+---
+
+## 🧠 Key Features
+
+* 📂 **PDF Contract Upload**
+* 🔍 **Clause Extraction using GenAI**
+* ⚠️ **Clause-Level Risk Analysis**
+* 📜 **GDPR & HIPAA Compliance Checks**
+* ✏️ **Automatic Amendment Generation (High-Risk Only)**
+* 🧱 **Safe Contract Rebuilding**
+* 📊 **Compliance Reports (JSON, CSV)**
+* 📄 **Updated Contract Output (TXT & PDF)**
+* 🔔 **Email & Slack Notifications**
+* 📈 **Google Sheets Audit Logging**
+* 🛡️ **LLM Fail-Safe & Fallback Mechanisms**
+
+---
+
+## 🏗️ System Architecture
+
+```
+Streamlit UI
+↓
+Pipeline Orchestrator (run.py)
+↓
+PDF Extraction → Text Cleaning → Chunking
+↓
+Clause Extraction (LLM)
+↓
+Risk Analysis (LLM)
+↓
+Compliance Gap Detection
+↓
+Amendment Generation (High Risk)
+↓
+Contract Rebuilding
+↓
+Outputs + Notifications + Audit Logs
+```
+
+---
+
+## 🧩 Project Structure
+
+```
+.
+├── app.py
+├── run.py
+├── src/
+│   ├── clause_engine/
+│   ├── risk_engine/
+│   ├── contract_modification/
+│   ├── regulatory/
+│   ├── llm/
+│   ├── integrations/
+│   └── utils/
+├── results/
+├── data/
+├── .env
+└── README.md
+```
+
+---
+
+## 🧠 LLM Strategy
+
+### Primary Model
+
+* Groq – llama-3.3-70b-versatile
+
+### Fallbacks
+
+* OpenRouter (LLaMA 3.1 8B)
+* Hard fallback JSON (never crashes)
+
+---
+
+## ⚙️ Installation & Setup
+
+### 1️⃣ Clone the Repository
+
+```bash
+git clone https://github.com/Omkar-Gaware/Ai-Powered-Regulatory-Compliance-Checker-For-Contracts.git
+cd Compliance-Checker
+```
+
+### 2️⃣ Create Virtual Environment
+
+```bash
+python -m venv venv
+source venv/bin/activate   # Windows: venv\Scripts\activate
+```
+
+### 3️⃣ Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+---
+
+## 🔑 Environment Variables (`.env`)
+
+```env
+GROQ_API_KEY=your_groq_key
+OPENROUTER_API_KEY=your_openrouter_key
+SENDER_EMAIL=your_email@gmail.com
+EMAIL_APP_PASSWORD=your_app_password
+SLACK_WEBHOOK_URL=your_slack_webhook
+RAW_DIR=./data/raw
+OUTPUT_DIR=./data/processed
+MAX_CHUNK_TOKENS=1500
+CHUNK_OVERLAP=200
+```
+
+---
+
+## ▶️ Running the Application
+
+```bash
+streamlit run app.py
+```
+
+Open in browser:
+
+```
+http://localhost:8501
+```
+
+---
+
+## 📊 Generated Outputs
+
+| File Type                    | Purpose                    |
+| ---------------------------- | -------------------------- |
+| `_m2_output.json`            | Clause-level risk analysis |
+| `_m2_annotations.csv`        | Clause annotations         |
+| `_m3_compliance_report.json` | Compliance summary         |
+| `_updated_contract.txt`      | Updated contract           |
+| `_updated_contract.pdf`      | Final PDF contract         |
+
+---
+
+## 🔔 Notifications & Integrations
+
+* Slack → High-risk alerts
+* Email → Critical updates
+* Google Sheets → Audit logs & reports
+
+---
+
+## 🧪 Reliability & Fail-Safe Design
+
+* Pipeline never crashes on LLM failure
+* Safe default outputs
+* Severity-based automation
+* Full audit trail for compliance
+
+---
+
+## 📌 Version
+
+**v1.0.1 – Minor README & documentation improvements**
+
+---
+
+## 🔄 Latest Update
+
+* Improved README formatting
+* Added versioning
+* Minor documentation enhancements
+
+---
+
+## 🌱 Future Enhancements
+
+* RAG (Retrieval-Augmented Generation)
+* More regulations (ISO, SOC2, PCI-DSS)
+* Multilingual support
+* Human approval workflows
+* Cloud deployment
+
+---
+
+## 📄 License
+
+This project is licensed under the **MIT License**.
+---
+
+## 👥 Contributors
+* **Rajeshwar Kalekar** – Project Lead & Mentor
+* **Omkar Gaware** – Project Developer
+* **Akshay Devdhare** – Student Developer
+* **Shrikant Jadhav** – Project Developer
+* Open to community contributions 🚀
+
+Feel free to fork this repository, raise issues, or submit pull requests.
+
+---
+
+⭐ If you like this project, give it a star on GitHub!
